@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Your Gentle Bear</title>
+
+  <!-- Handwritten font used everywhere in the site -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles, one file per system -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/start-screen.css" />
+  <link rel="stylesheet" href="css/name-screen.css" />
+  <link rel="stylesheet" href="css/scene.css" />
+  <link rel="stylesheet" href="css/dialogue.css" />
+  <link rel="stylesheet" href="css/occasion.css" />
+  <link rel="stylesheet" href="css/animation.css" />
+</head>
+
+<body>
+
+  <!-- ============ START SCREEN ============ -->
+  <div id="start-screen">
+    <h1 id="start-title">Your Gentle Bear</h1>
+    <p id="start-prompt">&lt; TAP ANYWHERE TO ENTER &gt;</p>
+  </div>
+
+  <!-- ============ NAME SCREEN ============ -->
+  <div id="name-screen" class="hidden">
+    <p id="name-question">What should we call Teddy?</p>
+    <input id="teddy-name-input" type="text" maxlength="20" autocomplete="off" placeholder="Teddy's name..." />
+    <button id="name-continue-btn" type="button">Continue</button>
+  </div>
+
+  <!-- ============ MAIN SCENE ============ -->
+  <div id="main-scene" class="hidden">
+
+    <img id="scene-background" src="assets/background/envelope-bg.png" alt="" draggable="false" />
+
+    <!-- Special-occasion decorations (hidden on normal days) -->
+    <img id="occasion-balloons" src="data:," alt="" draggable="false" class="hidden" />
+    <img id="occasion-sign" src="data:," alt="" draggable="false" class="hidden" />
+    <p id="occasion-hint" class="hidden"></p>
+
+    <!-- Teddy + the little instructions that sit near him -->
+    <div id="teddy-wrapper">
+      <img id="teddy" src="assets/teddy/snow-angel/teddy1.png" alt="Teddy" draggable="false" />
+    </div>
+
+    <div id="teddy-instructions">
+      <p>TAP TO TALK</p>
+      <p>HOLD TO HUG</p>
+    </div>
+
+    <!-- Dialogue box that appears when Teddy waves -->
+    <div id="dialogue-box" class="hidden">
+      <img id="dialogue-box-art" src="assets/dialogue/dialogue-box.png" alt="" draggable="false" />
+      <div id="dialogue-content">
+        <p id="dialogue-name"></p>
+        <p id="dialogue-text"></p>
+      </div>
+    </div>
+
+    <!-- The special envelope that appears after a hug -->
+    <div id="main-letter-container" class="hidden">
+      <img id="envelope-img" src="assets/letter/envelope/envelope-open1.png" alt="A little envelope for you"
+        draggable="false" />
+    </div>
+
+    <!-- Full letter overlay: paper + scrollable text + close instruction -->
+    <div id="letter-overlay" class="hidden">
+      <div id="letter-paper">
+        <div id="letter-scroll">
+          <h2 id="letter-title"></h2>
+          <div id="letter-paragraphs"></div>
+        </div>
+      </div>
+      <p id="letter-close-instruction">&lt; TAP ANYWHERE TO CLOSE &gt;</p>
+    </div>
+
+  </div>
+
+  <!-- Scripts. Order matters: systems first, then the flow that ties them together. -->
+  <script src="js/sound.js"></script>
+  <script src="js/teddy.js"></script>
+  <script src="js/dialogue.js"></script>
+  <script src="js/letter.js"></script>
+  <script src="js/occasion.js"></script>
+  <script src="js/start.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

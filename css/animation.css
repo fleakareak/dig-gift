@@ -1,0 +1,92 @@
+/* ==========================================================================
+   animation.css
+   Small shared keyframe animations used across the site.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   Soft pulse
+   -------------------------------------------------------------------------- */
+
+@keyframes soft-pulse {
+
+    0%,
+    100% {
+        opacity: 0.55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   Pop-in
+   Used for screens/elements that intentionally need an appearance animation.
+   -------------------------------------------------------------------------- */
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   Main scene appearance
+   The main scene should NOT fade or zoom when entering.
+   -------------------------------------------------------------------------- */
+
+#main-scene.visible {
+    animation: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   Gentle background shake
+   Only moves the scene horizontally.
+   No opacity.
+   No scaling.
+   -------------------------------------------------------------------------- */
+
+@keyframes gentle-shake {
+    0% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-3px);
+    }
+
+    40% {
+        transform: translateX(3px);
+    }
+
+    60% {
+        transform: translateX(-2px);
+    }
+
+    80% {
+        transform: translateX(2px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   Background tap shake
+   -------------------------------------------------------------------------- */
+
+#main-scene.shake {
+    animation: gentle-shake 0.32s ease;
+}

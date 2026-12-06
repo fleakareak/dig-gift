@@ -1,0 +1,44 @@
+/* ==========================================================================
+   dialogue.css
+   The little speech box that appears when Teddy waves and talks.
+   ========================================================================== */
+
+#dialogue-box {
+  position: absolute;
+  width: 74%;
+  left: 13%;
+  top: 6%;
+  z-index: 6;
+  flex-direction: column;
+}
+
+#dialogue-box-art {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#dialogue-content {
+  position: absolute;
+  inset: 12% 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+#dialogue-name {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(13px, 3.4vw, 16px);
+  color: var(--ink-color);
+}
+
+#dialogue-text {
+  margin: 0;
+  font-size: clamp(13px, 3.4vw, 16px);
+  line-height: 1.35;
+  color: var(--ink-color);
+  min-height: 2.4em; /* keeps the box steady while the message types out */
+}
